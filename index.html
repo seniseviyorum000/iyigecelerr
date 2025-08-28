@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 Kapibara ile İyi Geceler 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Yıldız animasyonu */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Ay */
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: #fff3cd;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 243, 205, 0.6);
+            z-index: 2;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 243, 205, 0.6); }
+            50% { box-shadow: 0 0 50px rgba(255, 243, 205, 0.9); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .main-title {
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .capybara-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: slideInUp 1.2s ease-out;
+        }
+        
+        .capybara {
+            font-size: 8rem;
+            margin: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .capybara:hover {
+            transform: scale(1.2);
+        }
+        
+        .capybara:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .capybara:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .message {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin: 2rem 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            line-height: 1.6;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .love-message {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3); }
+            50% { box-shadow: 0 15px 35px rgba(255, 107, 107, 0.6); }
+        }
+        
+        .interactive-section {
+            margin: 3rem 0;
+        }
+        
+        .goodnight-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            font-family: 'Comfortaa', cursive;
+        }
+        
+        .goodnight-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+        
+        .hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 2rem;
+            animation: floatHeart 3s ease-out forwards;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(360deg);
+            }
+        }
+        
+        .dream-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            font-style: italic;
+            animation: fadeIn 3s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .capybara {
+                font-size: 5rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .love-message {
+                font-size: 1.2rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="moon"></div>
+    
+    <div class="container">
+        <h1 class="main-title">🌙 Kapibara ile İyi Geceler 💕</h1>
+        
+        <div class="capybara-container">
+            <div class="capybara" onclick="createHearts(event)">🦫</div>
+            <div class="capybara" onclick="createHearts(event)">🦫</div>
+            <div class="capybara" onclick="createHearts(event)">🦫</div>
+            
+            <div class="message">
+                Sevgili canım, bu tatlı kapibaralar senin için özel bir mesaj getirdi...
+            </div>
+            
+            <div class="love-message">
+                💖 Bu gece rüyalarında en güzel anları göresin 💖<br>
+                ✨ Seni Cok Seviyor Sevgilin✨<br>
+                🦫 Bu sevimli kapibaralar gibi huzurlu uyu 🦫
+            </div>
+        </div>
+        
+        <div class="interactive-section">
+            <button class="goodnight-btn" onclick="showGoodnightMessage()">
+                🌟 Özel İyi Geceler Mesajı 🌟
+            </button>
+        </div>
+        
+        <div class="dream-text">
+            "Tatlı rüyalar, en değerli aşkım... 🌙💕"
+        </div>
+    </div>
+    
+    <div class="hearts"></div>
+
+    <script>
+        // Yıldızlar oluştur
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Kalp animasyonu
+        function createHearts(event) {
+            const heartsContainer = document.querySelector('.hearts');
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💖';
+                heart.style.left = event.pageX + (Math.random() - 0.5) * 100 + 'px';
+                heart.style.top = event.pageY + 'px';
+                heart.style.animationDelay = i * 0.1 + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+        }
+        
+        // İyi geceler mesajları
+        const goodnightMessages = [
+            "🌙 Bu gece en tatlı rüyalar seninle olsun, aşkım! 💕",
+            "✨ Gözlerin kapandığında, kalbim seninle uyuyacak 💖",
+            "🦫 Bu kapibaralar kadar huzurlu bir gece geçir! 🌟",
+            "💕 Sabaha kadar melekler seni korusun, canımın içi 🕊️",
+            "🌟 Rüyalarında benimle dans et, en sevdiğim insan 💃",
+            "🌙 İyi geceler demenin en güzel yolu: Seni çok seviyorum! 💖"
+        ];
+        
+        function showGoodnightMessage() {
+            const randomMessage = goodnightMessages[Math.floor(Math.random() * goodnightMessages.length)];
+            
+            // Mesaj popup'ı oluştur
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+                color: white;
+                padding: 2rem;
+                border-radius: 20px;
+                font-size: 1.5rem;
+                font-weight: 600;
+                text-align: center;
+                z-index: 1000;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+                animation: fadeIn 0.5s ease-out;
+                max-width: 90%;
+            `;
+            messageDiv.innerHTML = randomMessage + '<br><br><button onclick="this.parentElement.remove()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.5rem 1rem; border-radius: 10px; cursor: pointer; margin-top: 1rem;">💖 Teşekkürler 💖</button>';
+            
+            document.body.appendChild(messageDiv);
+            
+            // Kalp patlaması efekti
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createHearts({
+                        pageX: window.innerWidth / 2 + (Math.random() - 0.5) * 300,
+                        pageY: window.innerHeight / 2 + (Math.random() - 0.5) * 200
+                    });
+                }, i * 100);
+            }
+        }
+        
+        // Sayfa yüklendiğinde
+        window.addEventListener('load', () => {
+            createStars();
+            
+            // Otomatik kalp animasyonları
+            setInterval(() => {
+                createHearts({
+                    pageX: Math.random() * window.innerWidth,
+                    pageY: window.innerHeight
+                });
+            }, 3000);
+        });
+        
+        // Kapibaralara tıklama efekti
+        document.querySelectorAll('.capybara').forEach(capybara => {
+            capybara.addEventListener('click', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = 'float 3s ease-in-out infinite';
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>
